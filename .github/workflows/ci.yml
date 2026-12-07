@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+# Cada job tem uma máquina virtual zerada
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            # ação do GitHub para fazer checkout do repositório -> copia o código do repositório para a VM
+            - name: Checkout do código
+              uses: actions/checkout@v4
+
+            # ação do GitHub para instalar o node
+            - name: Instala o node
+              uses: actions/setup-node@v4
+              with:
+                node-version: 22
+            - name: Instala as dependências
+              run: npm install
+
+            - name: Executa os testes
+              run: npm test
